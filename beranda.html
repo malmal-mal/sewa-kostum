@@ -1,0 +1,280 @@
+<!-- ========================================================================
+     FILE: beranda.html
+     KETERANGAN: Halaman Beranda setelah penyewa berhasil login.
+                 Menampilkan ikon Lonceng (Pop-up Notifikasi), Keranjang, & Profil.
+     ======================================================================== -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sewa Kostum Malang - Beranda Penyewa</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/beranda.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR PENYEWA -->
+  <header class="navbar">
+    <a href="beranda.html" class="nav-logo">
+      <img src="assets/logo.png" alt="Sewa Kostum Malang" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+    </a>
+
+    <nav class="nav-menu-pill">
+      <a href="beranda.html" class="active">Beranda</a>
+      <a href="katalog.html">Katalog</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+
+    <form class="nav-search" id="navSearchForm">
+      <input type="text" placeholder="Cari kostum...">
+      <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </form>
+
+    <div class="nav-actions">
+      <button class="nav-icon-btn" id="notifBtn" title="Notifikasi">
+        <i class="fa-solid fa-bell"></i>
+        <span class="notif-dot"></span>
+      </button>
+      <a href="keranjang.html" class="nav-icon-btn" title="Keranjang Sewa">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </a>
+      <a href="profil-datadiri.html" class="nav-icon-btn" title="Profil Saya">
+        <i class="fa-solid fa-circle-user"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- POP-UP NOTIFIKASI -->
+  <div class="notif-popup" id="notifPopup">
+    <div class="notif-header">
+      <h4>Notifikasi</h4>
+      <button id="markAllRead">Tandai semua dibaca</button>
+    </div>
+    <div class="notif-list">
+      <div class="notif-item">
+        <div class="notif-icon"><i class="fa-regular fa-calendar-check"></i></div>
+        <div class="notif-content">
+          <div class="notif-title-row"><strong>Pengingat Pengembalian</strong><span>15 menit lalu</span></div>
+          <p>Kostum Onesie Dinosaurus Hijau (#SKM-88291) jatuh tempo besok jam 19.00.</p>
+          <a href="profil-status.html" class="notif-action-btn">Lihat Detail</a>
+        </div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+        <div class="notif-content">
+          <div class="notif-title-row"><strong>Kostum Siap Diambil</strong><span>2 jam lalu</span></div>
+          <p>Pesanan #SKM-88292 sudah siap diambil di toko (Lowokwaru).</p>
+          <a href="#maps-toko" class="notif-action-btn pink">Petunjuk Arah</a>
+        </div>
+      </div>
+      <div class="notif-item read">
+        <div class="notif-icon"><i class="fa-solid fa-check"></i></div>
+        <div class="notif-content">
+          <div class="notif-title-row"><strong>Pembayaran Diterima</strong><span>Kemarin</span></div>
+          <p>Pembayaran untuk #SKM-88291 telah dikonfirmasi. Terima kasih!</p>
+        </div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-icon"><i class="fa-solid fa-star"></i></div>
+        <div class="notif-content">
+          <div class="notif-title-row"><strong>Promo Spesial!</strong><span>2 hari lalu</span></div>
+          <p>Sewa kostum Halloween sekarang dan dapatkan diskon 15%!</p>
+          <a href="katalog.html?kategori=Halloween" class="notif-action-btn">Lihat Promo</a>
+        </div>
+      </div>
+    </div>
+    <div class="notif-footer">
+      <a href="profil-riwayat.html">Lihat Riwayat Notifikasi</a>
+    </div>
+  </div>
+
+<!-- HERO BANNER -->
+  <section class="hero-section">
+    <!-- Opsional: kalau mau foto background penuh satu layar, isi src-nya; kalau pakai maskot saja, boleh dikosongkan -->
+    <img src="assets/hero-bg.jpg" alt="" class="hero-bg-img" onerror="this.style.display='none';">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-text">
+      <span class="hero-badge">Sewa Kostum</span>
+      <h1>Wujudkan Karaktermu Di Sini!</h1>
+      <p>Pilihan kostum onesie, halloween, profesi, hingga anime &amp; baju adat. Sudah dicuci bersih, wangi, dan siap dipakai di hari spesialmu.</p>
+      <a href="katalog.html" class="btn-hero">Jelajahi Katalog</a>
+    </div>
+
+    <div class="hero-visual">
+      <img src="assets/hero-dino.png" alt="Maskot Sewa Kostum Malang" onerror="this.style.display='none';">
+      <div class="hero-podium"></div>
+    </div>
+  </section>
+
+  <!-- KATEGORI & REKOMENDASI KOSTUM -->
+  <section class="cream-section">
+    <div class="section-header">
+      <h2 class="section-title">Kategori</h2>
+    </div>
+
+<div class="category-grid">
+      <a href="katalog.html?kategori=Onesei" class="category-item">
+        <div class="category-circle"><img src="assets/kat-onesei.png" alt="Onesei"></div>
+        <span>Onesei</span>
+      </a>
+      <a href="katalog.html?kategori=Halloween" class="category-item">
+        <div class="category-circle"><img src="assets/kat-halloween.png" alt="Halloween"></div>
+        <span>Halloween</span>
+      </a>
+      <a href="katalog.html?kategori=Profesi" class="category-item">
+        <div class="category-circle"><img src="assets/kat-profesi.png" alt="Profesi"></div>
+        <span>Profesi</span>
+      </a>
+      <a href="katalog.html?kategori=Anime" class="category-item">
+        <div class="category-circle"><img src="assets/kat-anime.png" alt="Anime"></div>
+        <span>Anime</span>
+      </a>
+      <a href="katalog.html?kategori=Pakaian Adat" class="category-item">
+        <div class="category-circle"><img src="assets/kat-adat.png" alt="Pakaian Adat"></div>
+        <span>Pakaian Adat</span>
+      </a>
+    </div>
+
+    <div class="section-header">
+      <h2 class="section-title">Rekomendasi Kostum</h2>
+      <a href="katalog.html" class="section-link">Lihat Semua &gt;</a>
+    </div>
+
+    <div class="costume-grid">
+      <div class="costume-card" data-name="Stitch Blue">
+        <div class="costume-img-box"><img src="assets/kostum-stitch.png" alt="Stitch Blue"></div>
+        <h3>Sticth Blue</h3>
+        <div class="costume-tags"><span class="tag-pill">Dewasa</span><span class="tag-pill">Onesei</span></div>
+        <div class="costume-price">Rp. 35.000/Hari</div>
+      </div>
+
+      <div class="costume-card" data-name="Pirates">
+        <div class="costume-img-box"><img src="assets/kostum-pirates.png" alt="Pirates"></div>
+        <h3>Pirates</h3>
+        <div class="costume-tags"><span class="tag-pill">Dewasa</span><span class="tag-pill">Halloween</span></div>
+        <div class="costume-price">Rp. 50.000/Hari</div>
+      </div>
+
+      <div class="costume-card" data-name="Son Goku">
+        <div class="costume-img-box"><img src="assets/kostum-goku.png" alt="Son Goku"></div>
+        <h3>Son Goku</h3>
+        <div class="costume-tags"><span class="tag-pill">Anak</span><span class="tag-pill">Anime</span></div>
+        <div class="costume-price">Rp. 35.000/Hari</div>
+      </div>
+
+      <div class="costume-card" data-name="Pelaut">
+        <div class="costume-img-box"><img src="assets/kostum-pelaut.png" alt="Pelaut"></div>
+        <h3>Pelaut</h3>
+        <div class="costume-tags"><span class="tag-pill">Anak</span><span class="tag-pill">Profesi</span></div>
+        <div class="costume-price">Rp. 50.000/Hari</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PALING SERING DISEWA BULAN INI -->
+  <section class="popular-section">
+    <div class="section-header">
+      <h2 class="section-title">Paling Sering Disewa Bulan Ini</h2>
+      <a href="katalog.html" class="section-link">Buka Semua Koleksi &gt;</a>
+    </div>
+
+    <div class="popular-grid">
+      <div class="popular-card" data-name="Nurse"><img src="assets/pop-nurse.png" alt="Kostum Nurse"></div>
+      <div class="popular-card" data-name="Cleopatra"><img src="assets/pop-cleopatra.png" alt="Kostum Cleopatra"></div>
+      <div class="popular-card" data-name="Leopard Onesei"><img src="assets/pop-leopard.png" alt="Kostum Leopard"></div>
+      <div class="popular-card" data-name="Kimono"><img src="assets/pop-kimono.png" alt="Kostum Kimono"></div>
+    </div>
+  </section>
+
+  <!-- KUNJUNGI GALERI KAMI + MAPS TOKO -->
+  <section class="gallery-section" id="maps-toko">
+    <h2>Kunjungi Galeri Kami</h2>
+    <p>Datang langsung ke showroom kami untuk fitting eksklusif dan melihat koleksi secara langsung.</p>
+
+    <div class="gallery-grid">
+      <div class="maps-box">
+        <iframe 
+          src="https://www.google.com/maps?q=Perum+Saxophone+Land+No.15,+Jatimulyo,+Kec.+Lowokwaru,+Kota+Malang,+Jawa+Timur+65142&output=embed" 
+          allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+
+      <div class="info-box">
+        <div class="info-item">
+          <h4>Alamat</h4>
+          <p>Perum Saxophone Land No.15, Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142</p>
+        </div>
+        <div class="info-item">
+          <h4>Jam Operasional</h4>
+          <p>Senin - Sabtu<br>09.00 - 19.00 WIB</p>
+        </div>
+        <div class="info-item">
+          <h4>WhatsApp</h4>
+          <p>+62 851-0270-00356</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Instagram</h4>
+        <ul>
+          <li>@sewakostumhalloweenmalang</li>
+          <li>@sewakostumprofesianak</li>
+          <li>@sewabajuadatmalang</li>
+          <li>@sewaonesie</li>
+          <li>@sewakostumanakmalang</li>
+          <li>@sewabajuadatanakmalang</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Butuh Bantuan?</h4>
+        <p>+62 851-0270-00356</p>
+      </div>
+      <div class="footer-col">
+        <h4>Alamat</h4>
+        <p>Perum Saxophone Land No.15, Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142</p>
+      </div>
+      <div class="footer-col">
+        <h4>Jam Operasional</h4>
+        <p>Jam 09.00-19.00<br>Senin-Sabtu</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WIDGET CHAT DENGAN ADMIN -->
+  <div class="chat-widget-wrapper">
+    <div class="chat-box" id="chatBox">
+      <div class="chat-box-header">
+        <div class="admin-info">
+          <span class="admin-status-dot"></span>
+          <div>
+            <h4>Admin Sewa Kostum</h4>
+            <small>Online • Balas cepat</small>
+          </div>
+        </div>
+        <button class="chat-close-btn" id="chatCloseBtn">&times;</button>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg admin">Halo kak! Ada yang bisa admin bantu seputar sewa kostum di Malang? 😊</div>
+      </div>
+      <form class="chat-input-area" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Tulis pesan ke admin...">
+        <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+    <button class="chat-toggle-btn" id="chatToggleBtn">
+      <i class="fa-solid fa-comments"></i> Chat dengan Admin
+    </button>
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/beranda.js"></script>
+</body>
+</html>

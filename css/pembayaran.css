@@ -1,0 +1,180 @@
+/* ==========================================================================
+   FILE: css/pembayaran.css
+   KETERANGAN: Styling halaman Pembayaran (ringkasan kostum, QRIS, upload bukti
+               pembayaran, foto identitas/jaminan, & tombol chat admin).
+   ========================================================================== */
+
+.pay-container {
+  max-width: 980px;
+  margin: 26px auto 60px;
+  padding: 0 5%;
+}
+
+.pay-back-row {
+  margin-bottom: 16px;
+}
+
+.pay-back-row a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.pay-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.pay-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pay-card {
+  background-color: var(--white);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f0e8e8;
+}
+
+.item-preview-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.item-preview-img {
+  width: 72px;
+  height: 82px;
+  background: #fafafa;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px dashed #e5d5d5;
+  flex-shrink: 0;
+}
+
+.item-preview-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.item-preview-info h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.item-preview-info p {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 4px 0 6px;
+}
+
+.item-preview-total {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.qris-box {
+  text-align: center;
+}
+
+.qris-box h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.qris-code-img {
+  width: 125px;
+  height: 125px;
+  margin: 0 auto 10px;
+  border: 2px solid #222;
+  border-radius: 8px;
+  padding: 6px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.qris-caption {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.qris-meta {
+  font-size: 11px;
+  color: #444;
+  line-height: 1.5;
+}
+
+/* TOMBOL UPLOAD & CHAT DI KOLOM KANAN */
+.upload-action-btn {
+  width: 100%;
+  background-color: var(--white);
+  border: 1px solid #e2d8d8;
+  border-radius: 10px;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  transition: 0.2s;
+}
+
+.upload-action-btn:hover {
+  background-color: var(--bg-cream);
+}
+
+.upload-status-text {
+  font-size: 11px;
+  color: var(--green-dark);
+  text-align: center;
+  margin-top: -12px;
+}
+
+.btn-kirim-bayar {
+  width: 100%;
+  background-color: #f6b0b0;
+  color: var(--white);
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-kirim-bayar:hover {
+  background-color: var(--brown-accent);
+}
+
+@media (max-width: 780px) {
+  .pay-grid {
+    grid-template-columns: 1fr;
+  }
+}

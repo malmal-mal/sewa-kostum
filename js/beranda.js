@@ -1,0 +1,16 @@
+/* ==========================================================================
+   FILE: js/beranda.js
+   KETERANGAN: Interaktivitas untuk halaman Beranda Guest dan Beranda Penyewa
+   ========================================================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Klik kartu kostum mengarah ke halaman detail kostum dengan parameter nama
+  const cards = document.querySelectorAll('.costume-card, .popular-card');
+  cards.forEach(card => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', () => {
+      const name = card.getAttribute('data-name') || 'Racoon';
+      window.location.href = `detail.html?kostum=${encodeURIComponent(name)}`;
+    });
+  });
+});

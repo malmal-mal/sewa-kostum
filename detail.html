@@ -1,0 +1,225 @@
+<!-- ========================================================================
+     FILE: detail.html
+     KETERANGAN: Halaman Pembelian / Detail Kostum sesuai desain Figma
+                 (foto kostum, ukuran tersedia, kalender & durasi sewa).
+     ======================================================================== -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sewa Kostum Malang - Detail Kostum</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/detail.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="beranda.html" class="nav-logo">
+      <img src="assets/logo.png" alt="Sewa Kostum Malang" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+    </a>
+ 
+    <nav class="nav-menu-pill">
+      <a href="beranda.html">Beranda</a>
+      <a href="katalog.html" class="active">Katalog</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+
+    <form class="nav-search" id="navSearchForm">
+      <input type="text" placeholder="Cari kostum...">
+      <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </form>
+
+    <div class="nav-actions">
+      <button class="nav-icon-btn" id="notifBtn" title="Notifikasi">
+        <i class="fa-solid fa-bell"></i>
+        <span class="notif-dot"></span>
+      </button>
+      <a href="keranjang.html" class="nav-icon-btn" title="Keranjang Sewa">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </a>
+      <a href="profil-datadiri.html" class="nav-icon-btn" title="Profil Saya">
+        <i class="fa-solid fa-circle-user"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- POP-UP NOTIFIKASI -->
+  <div class="notif-popup" id="notifPopup">
+    <div class="notif-header">
+      <h4>Notifikasi</h4>
+      <button id="markAllRead">Tandai semua dibaca</button>
+    </div>
+    <div class="notif-list">
+      <div class="notif-item">
+        <div class="notif-icon"><i class="fa-regular fa-calendar-check"></i></div>
+        <div class="notif-content">
+          <div class="notif-title-row"><strong>Pengingat Pengembalian</strong><span>15 menit lalu</span></div>
+          <p>Kostum Onesie Dinosaurus Hijau (#SKM-88291) jatuh tempo besok jam 19.00.</p>
+          <a href="profil-status.html" class="notif-action-btn">Lihat Detail</a>
+        </div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+        <div class="notif-content">
+          <div class="notif-title-row"><strong>Kostum Siap Diambil</strong><span>2 jam lalu</span></div>
+          <p>Pesanan #SKM-88292 sudah siap diambil di toko (Lowokwaru).</p>
+          <a href="beranda.html#maps-toko" class="notif-action-btn pink">Petunjuk Arah</a>
+        </div>
+      </div>
+      <div class="notif-item read">
+        <div class="notif-icon"><i class="fa-solid fa-check"></i></div>
+        <div class="notif-content">
+          <div class="notif-title-row"><strong>Pembayaran Diterima</strong><span>Kemarin</span></div>
+          <p>Pembayaran untuk #SKM-88291 telah dikonfirmasi. Terima kasih!</p>
+        </div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-icon"><i class="fa-solid fa-star"></i></div>
+        <div class="notif-content">
+          <div class="notif-title-row"><strong>Promo Spesial!</strong><span>2 hari lalu</span></div>
+          <p>Sewa kostum Halloween sekarang dan dapatkan diskon 15%!</p>
+          <a href="katalog.html?kategori=Halloween" class="notif-action-btn">Lihat Promo</a>
+        </div>
+      </div>
+    </div>
+    <div class="notif-footer">
+      <a href="profil-riwayat.html">Lihat Riwayat Notifikasi</a>
+    </div>
+  </div>
+
+  <!-- KONTEN DETAIL KOSTUM -->
+  <main class="detail-container">
+    <div class="back-row">
+      <a href="katalog.html" class="back-link"><i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-photo-box">
+        <img id="detailFoto" src="assets/kostum-racoon.png" alt="Racoon">
+      </div>
+
+      <div class="detail-info">
+        <h1 id="detailNama">Racoon</h1>
+        <div class="detail-price" id="detailHarga">Rp. 50.000 /Hari</div>
+
+        <div class="detail-badges">
+          <span class="detail-badge" id="detailUmur">Dewasa</span>
+          <span class="detail-badge" id="detailKategori">Onesei</span>
+        </div>
+
+        <span class="detail-section-label">Ukuran Tersedia</span>
+        <div class="size-pill" id="detailUkuran">All Size (Max BB 50kg TB 175cm)</div>
+
+        <span class="detail-section-label">Pilih Tanggal &amp; Durasi</span>
+
+        <div class="booking-controls">
+          <div class="calendar-card">
+            <div class="cal-header">
+              <button type="button" id="prevMonth">&lt;</button>
+              <span id="calMonthLabel">Sep   2026</span>
+              <button type="button" id="nextMonth">&gt;</button>
+            </div>
+            <div class="cal-days-head">
+              <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+            </div>
+            <div class="cal-days-grid" id="calDaysGrid"></div>
+          </div>
+
+          <div class="duration-box">
+            <div class="duration-row">
+              <span>Durasi (Hari)</span>
+              <div class="stepper">
+                <button type="button" id="btnMinusHari">-</button>
+                <span id="durasiAngka">1</span>
+                <button type="button" id="btnPlusHari">+</button>
+              </div>
+            </div>
+
+            <div class="summary-mini-card">
+              <div class="summary-mini-row">
+                <span>Jadwal terpilih</span>
+                <strong id="jadwalTerpilih">24 Sep 2026</strong>
+              </div>
+              <div class="summary-item-box">
+                <strong id="ringkasanItemNama">1 x Racoon (All Size)</strong>
+                <small id="ringkasanDurasi">Durasi 1 Hari (24-24 Sep)</small>
+                <div class="total-row">
+                  <span>Total Biaya Sewa</span>
+                  <span class="price-highlight" id="totalBiayaSewa">Rp. 50.000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button type="button" class="btn-cart-square" id="btnAddCart" title="Masukkan ke Keranjang">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </button>
+          <button type="button" class="btn-rent-now" id="btnRentNow">Sewa Sekarang</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Instagram</h4>
+        <ul>
+          <li>@sewakostumhalloweenmalang</li>
+          <li>@sewakostumprofesianak</li>
+          <li>@sewabajuadatmalang</li>
+          <li>@sewaonesie</li>
+          <li>@sewakostumanakmalang</li>
+          <li>@sewabajuadatanakmalang</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Butuh Bantuan?</h4>
+        <p>+62 851-0270-00356</p>
+      </div>
+      <div class="footer-col">
+        <h4>Alamat</h4>
+        <p>Perum Saxophone Land No.15, Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142</p>
+      </div>
+      <div class="footer-col">
+        <h4>Jam Operasional</h4>
+        <p>Jam 09.00-19.00<br>Senin-Sabtu</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WIDGET CHAT DENGAN ADMIN -->
+  <div class="chat-widget-wrapper">
+    <div class="chat-box" id="chatBox">
+      <div class="chat-box-header">
+        <div class="admin-info">
+          <span class="admin-status-dot"></span>
+          <div>
+            <h4>Admin Sewa Kostum</h4>
+            <small>Online • Balas cepat</small>
+          </div>
+        </div>
+        <button class="chat-close-btn" id="chatCloseBtn">&times;</button>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg admin">Halo kak! Mau tanya stok atau ukuran kostum ini sebelum booking? 😊</div>
+      </div>
+      <form class="chat-input-area" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Tulis pesan ke admin...">
+        <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+    <button class="chat-toggle-btn" id="chatToggleBtn">
+      <i class="fa-solid fa-comments"></i> Chat dengan Admin
+    </button>
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

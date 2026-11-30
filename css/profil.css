@@ -1,0 +1,345 @@
+/* ==========================================================================
+   FILE: css/profil.css
+   KETERANGAN: Styling halaman Profil (Data Diri, Status Penyewaan, &
+               Riwayat Penyewaan) dengan sidebar kiri & panel utama krem.
+   ========================================================================== */
+
+.profile-container {
+  max-width: 980px;
+  margin: 32px auto 65px;
+  padding: 0 5%;
+}
+
+.profile-heading {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--brown-accent);
+  margin-bottom: 24px;
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* SIDEBAR PROFIL */
+.profile-sidebar {
+  background-color: var(--bg-cream);
+  border-radius: 10px;
+  padding: 12px 10px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-dark);
+  transition: 0.2s;
+}
+
+.profile-nav-link:hover {
+  background-color: var(--pink-soft);
+}
+
+.profile-nav-link.active {
+  background-color: var(--green-dark);
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* PANEL UTAMA KREM */
+.profile-panel {
+  background-color: var(--bg-cream);
+  border-radius: 14px;
+  padding: 26px 32px 34px;
+  box-shadow: var(--shadow-soft);
+}
+
+/* 1. DATA DIRI */
+/* ==========================================================================
+   FILE: css/profil.css
+   KETERANGAN: Styling avatar profil dengan tombol ubah foto (ikon pensil).
+   ========================================================================== */
+
+.avatar-wrapper {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin: 0 auto 22px;
+  position: relative;
+  background: var(--pink-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-edit-btn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: 3;
+  pointer-events: auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--text-dark);
+  color: var(--white);
+  border: 2px solid var(--bg-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.avatar-wrapper:hover .avatar-edit-btn {
+  background-color: var(--green-dark);
+  transform: scale(1.1);
+}
+
+.form-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.form-field {
+  margin-bottom: 14px;
+}
+
+.form-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.form-field input {
+  width: 100%;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid #e4d8d8;
+  background: var(--white);
+  padding: 0 10px;
+  font-size: 12px;
+  outline: none;
+}
+
+.btn-tetapkan {
+  display: block;
+  margin: 18px auto 0;
+  background-color: var(--green-dark);
+  color: var(--white);
+  border: none;
+  padding: 7px 26px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 2. STATUS PENYEWAAN */
+.status-card {
+  background-color: var(--white);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  border: 1px solid #f0e4e4;
+}
+
+.status-card:last-child {
+  margin-bottom: 0;
+}
+
+.status-card-top {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.status-thumb {
+  width: 66px;
+  height: 78px;
+  background: #fafafa;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px dashed #e5d5d5;
+  flex-shrink: 0;
+}
+
+.status-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.status-meta {
+  flex: 1;
+}
+
+.status-code {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.status-meta h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.status-price {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 2px 0 6px;
+}
+
+.status-pills {
+  display: flex;
+  gap: 6px;
+}
+
+.status-pill {
+  font-size: 10px;
+  padding: 2px 9px;
+  border-radius: 50px;
+  border: 1px solid #ddd;
+  color: #555;
+}
+
+.status-badge-right {
+  background-color: var(--pink-soft);
+  color: var(--brown-accent);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+.progress-track-wrap {
+  margin-top: 14px;
+}
+
+.progress-line {
+  height: 3px;
+  background-color: #d9d9d9;
+  position: relative;
+  margin: 0 28px 8px;
+}
+
+.progress-line-fill {
+  height: 100%;
+  background-color: var(--green-dark);
+  width: 34%;
+}
+
+.progress-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+  font-size: 9.5px;
+  color: #555;
+}
+
+.btn-chat-status {
+  margin-top: 10px;
+  background-color: var(--green-dark);
+  color: var(--white);
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 3. RIWAYAT PENYEWAAN */
+.history-card {
+  background-color: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  border: 1px solid #f0e4e4;
+}
+
+.history-card-header {
+  background-color: var(--pink-soft);
+  padding: 6px 16px;
+  font-size: 10.5px;
+  color: var(--brown-accent);
+  font-weight: 600;
+}
+
+.history-card-body {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.history-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.history-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.badge-selesai {
+  background-color: var(--pink-soft);
+  color: var(--brown-accent);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 14px;
+  border-radius: 50px;
+}
+
+.btn-sewa-lagi {
+  background-color: var(--green-dark);
+  color: var(--white);
+  border: none;
+  padding: 5px 16px;
+  border-radius: 50px;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .profile-layout,
+  .form-2col {
+    grid-template-columns: 1fr;
+  }
+}
