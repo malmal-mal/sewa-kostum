@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'pembayaran.html'
   ];
 
-  if (!user && protectedPages.includes(currentPage)) {
+  if (! && protectedPages.includes(currentPage)) {
     alert('Kamu belum masuk ke akun. Silakan masuk atau daftar terlebih dahulu.');
     window.location.href = 'masuk.html';
     return;
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const profileLinks = document.querySelectorAll('a[href*="profil"]');
   profileLinks.forEach((link) => {
     link.addEventListener('click', (e) => {
-      if (!getCurrentUser()) {
+      if (!getCurrent()) {
         e.preventDefault();
         requireLogin('Silakan masuk untuk melihat profil dan riwayat pemesanan.');
       }
@@ -126,8 +126,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const text = chatInput.value.trim();
       if (!text) return;
 
-      // Tambah pesan user
-      const userMsg = document.createElement('div');
+      // Tambah pesan 
+      const Msg = document.createElement('div');
       userMsg.className = 'msg user';
       userMsg.textContent = text;
       chatMessages.appendChild(userMsg);
