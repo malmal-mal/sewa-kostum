@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'pembayaran.html'
   ];
 
-  if (! && protectedPages.includes(currentPage)) {
+  if (!isLoggedIn && protectedPages.includes(currentPage)) {
     alert('Kamu belum masuk ke akun. Silakan masuk atau daftar terlebih dahulu.');
     window.location.href = 'masuk.html';
     return;
