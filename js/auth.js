@@ -1,14 +1,7 @@
-/* ==========================================================================
-   FILE: js/auth.js
-   KETERANGAN: Mengatur proses Daftar (registerForm) dan Masuk (loginForm),
-               serta menyimpan status login & data akun ke localStorage.
-   ========================================================================== */
-
 document.addEventListener('DOMContentLoaded', () => {
   const registerForm = document.getElementById('registerForm');
   const loginForm = document.getElementById('loginForm');
 
-  // --- 1. PROSES DAFTAR (REGISTER) ---
   if (registerForm) {
     registerForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -35,12 +28,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 2. PROSES MASUK (LOGIN) ---
   if (loginForm) {
     loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      // Mengambil input email dari form masuk (mendukung id="loginEmail" atau input[type="email"])
       const emailInput = document.getElementById('loginEmail') || loginForm.querySelector('input[type="email"]');
       const emailValue = emailInput ? emailInput.value.trim() : '';
 
@@ -49,7 +40,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Jika email sama dengan akun yang pernah daftar sebelumnya, pertahankan datanya
       const existingProfile = JSON.parse(localStorage.getItem('skm_user_profile') || 'null');
       const isSameAccount = existingProfile && existingProfile.email === emailValue;
 
