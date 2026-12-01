@@ -94,11 +94,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-   const isLoggedIn = localStorage.getItem('skm_is_logged_in') === 'true';
-   const navActions = document.querySelector('.nav-actions');
-   if (!isLoggedIn && navActions) {
-   navActions.innerHTML = `<a href="masuk.html" class="nav-auth-link">Masuk/Daftar</a>`;
- }
+// Ubah area kanan navbar menjadi "Masuk/Daftar" jika belum login
+const isLoggedIn = localStorage.getItem('skm_is_logged_in') === 'true';
+const navActions = document.querySelector('.nav-actions');
+if (!isLoggedIn && navActions) {
+  navActions.innerHTML = `<a href="masuk.html" class="nav-auth-link">Masuk/Daftar</a>`;
+}
 
   // 2. WIDGET CHAT DENGAN ADMIN (LANGSUNG DI WEB)
   const chatToggle = document.getElementById('chatToggleBtn');
