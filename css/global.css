@@ -79,31 +79,34 @@ a {
   display: block;
 }
 
-
-.nav-menu-pill {
+.nav-links {
   display: flex;
   align-items: center;
-  background-color: var(--pink-soft);
-  padding: 5px 8px;
-  border-radius: 50px;
-  gap: 6px;
+  gap: 28px;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
 }
 
-.nav-menu-pill a {
-  padding: 6px 22px;
-  border-radius: 50px;
-  font-size: 13px;
+.nav-link {
+  background: transparent;
+  color: var(--brown-accent);
+  font-size: 14px;
   font-weight: 500;
-  color: var(--brown-accent);
-  transition: all 0.25s ease;
+  padding: 4px 0;
+  border-radius: 0;
+  transition: color 0.2s ease;
 }
 
-.nav-menu-pill a.active,
-.nav-menu-pill a:hover {
-  background-color: var(--bg-cream);
-  color: var(--brown-accent);
-  font-weight: 600;
-  box-shadow: 0 2px 6px rgba(147, 86, 86, 0.15);
+.nav-link:hover {
+  color: var(--green-dark);
+}
+
+/* Warna teks saat sedang berada di halaman tersebut */
+.nav-link.active {
+  color: var(--green-dark);
+  font-weight: 700;
+  background: transparent;
 }
 
 .nav-search {
