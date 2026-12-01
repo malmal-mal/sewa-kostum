@@ -4,6 +4,67 @@
                dan fitur pencarian cepat di navbar.
    ========================================================================== */
 
+/* ==========================================================================
+   SISTEM CEK LOGIN (GUEST VS USER) - js/global.js
+   ========================================================================== */
+
+function getCurrentUser() {
+  const isLoggedIn = localStorage.getItem('skm_is_logged_in') === 'true';
+  if (!isLoggedIn) return null;
+  return JSON.parse(localStorage.getItem('skm_user_profile') || '{}');
+}
+
+function requireLogin(pesan = 'Silakan masuk atau daftar akun terlebih dahulu untuk melanjutkan!') {
+  if (!getCurrentUser()) {
+    alert(pesan);
+    window.location.href = 'masuk.html';
+    return false;
+  }
+  return true;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const user = getCurrentUser();
+  const currentPage = window.location.pathname.split('/').pop();
+
+  // 1. Jika belum login tapi membuka halaman profil/keranjang/booking -> tendang ke masuk.html
+  const protectedPages = [
+    'profil-datadiri.html',
+    'profil-riwayat.html',
+    'profil-status.html',
+    'keranjang.html',
+    'pembayaran.html'
+  ];
+
+  if (!user && protectedPages.includes(currentPage)) {
+    alert('Kamu belum masuk ke akun. Silakan masuk atau daftar terlebih dahulu.');
+    window.location.href = 'masuk.html';
+    return;
+  }
+
+  // 2. Ubah ikon profil di navbar sesuai status login
+  const profileLinks = document.querySelectorAll('a[href*="profil"]');
+  profileLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (!getCurrentUser()) {
+        e.preventDefault();
+        requireLogin('Silakan masuk untuk melihat profil dan riwayat pemesanan.');
+      }
+    });
+  });
+
+  // 3. Tombol Keluar (Logout)
+  document.querySelectorAll('.btn-logout, a[href="berandaguest.html"]').forEach((btn) => {
+    if (btn.textContent.toLowerCase().includes('keluar')) {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('skm_is_logged_in');
+        window.location.href = 'berandaguest.html';
+      });
+    }
+  });
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1. POP-UP NOTIFIKASI
   const notifBtn = document.getElementById('notifBtn');
