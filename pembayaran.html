@@ -15,14 +15,14 @@
 </head>
 <body>
 
-  <header class="navbar">
-    <a href="beranda.html" class="nav-logo">
-      <img src="assets/logo.png" alt="Sewa Kostum Malang" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-    </a>
+<header class="navbar">
+  <a href="beranda.html" class="nav-logo">
+    <img src="assets/logo.png" alt="Sewa Kostum Malang" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+  </a>
 
-
+  <div class="nav-right-group">
     <nav class="nav-links">
-      <a href="beranda.html">Beranda</a>
+      <a href="beranda.html" class="active">Beranda</a>
       <a href="katalog.html">Katalog</a>
     </nav>
 
@@ -32,6 +32,10 @@
     </form>
 
     <div class="nav-actions">
+      <button class="nav-icon-btn" id="notifBtn" title="Notifikasi">
+        <i class="fa-solid fa-bell"></i>
+        <span class="notif-dot"></span>
+      </button>
       <a href="keranjang.html" class="nav-icon-btn" title="Keranjang Sewa">
         <i class="fa-solid fa-cart-shopping"></i>
       </a>
@@ -39,7 +43,8 @@
         <i class="fa-solid fa-circle-user"></i>
       </a>
     </div>
-  </header>
+  </div>
+</header>
 
   <main class="pay-container">
     <div class="pay-back-row">
