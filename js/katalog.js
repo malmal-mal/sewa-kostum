@@ -7,7 +7,7 @@
 const DATA_KOSTUM = [
   { id: 1, nama: 'Racoon', umur: 'Dewasa', kategori: 'Onesei', harga: 50000, img: 'assets/kostum-racoon.png' },
   { id: 2, nama: 'Biarawati', umur: 'Dewasa', kategori: 'Halloween', harga: 35000, img: 'assets/kostum-biarawati.png' },
-  { id: 3, nama: 'Supergirl', umur: 'Anak', kategori: 'Anime', harga: 50000, img: 'assets/kostum-supergirl.png' },
+  { id: 3, nama: 'Supergirl', umur: 'Anak', kategori: 'Halloween', harga: 50000, img: 'assets/kostum-supergirl.png' },
   { id: 4, nama: 'Belalang', umur: 'Anak', kategori: 'Onesei', harga: 50000, img: 'assets/kostum-belalang.png' },
   { id: 5, nama: 'Santa girl', umur: 'Dewasa', kategori: 'Halloween', harga: 35000, img: 'assets/kostum-santagirl.png' },
   { id: 6, nama: 'Spiderman', umur: 'Dewasa', kategori: 'Halloween', harga: 65000, img: 'assets/kostum-spiderman.png' },
