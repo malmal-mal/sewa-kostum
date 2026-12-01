@@ -11,9 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
     card.addEventListener('click', () => {
       const name = card.getAttribute('data-name') || 'Racoon';
       window.location.href = `detail.html?kostum=${encodeURIComponent(name)}`;
-    });
-  });
-});
 document.querySelectorAll('.faq-question').forEach((btn) => {
   btn.addEventListener('click', () => {
     const item = btn.closest('.faq-item');
