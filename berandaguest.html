@@ -17,14 +17,14 @@
 <body>
 
   <!-- NAVBAR GUEST -->
-  <header class="navbar">
-    <a href="berandaguest.html" class="nav-logo">
-      <img src="assets/logo.png" alt="Sewa Kostum Malang" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-    </a>
+<header class="navbar">
+  <a href="beranda.html" class="nav-logo">
+    <img src="assets/logo.png" alt="Sewa Kostum Malang" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+  </a>
 
-
+  <div class="nav-right-group">
     <nav class="nav-links">
-      <a href="berandaguest.html" class="active">Beranda</a>
+      <a href="beranda.html" class="active">Beranda</a>
       <a href="katalog.html">Katalog</a>
     </nav>
 
@@ -34,9 +34,19 @@
     </form>
 
     <div class="nav-actions">
-      <a href="masuk.html" class="nav-auth-link">Masuk / Daftar</a>
+      <button class="nav-icon-btn" id="notifBtn" title="Notifikasi">
+        <i class="fa-solid fa-bell"></i>
+        <span class="notif-dot"></span>
+      </button>
+      <a href="keranjang.html" class="nav-icon-btn" title="Keranjang Sewa">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </a>
+      <a href="profil-datadiri.html" class="nav-icon-btn" title="Profil Saya">
+        <i class="fa-solid fa-circle-user"></i>
+      </a>
     </div>
-  </header>
+  </div>
+</header>
 
 <!-- HERO BANNER -->
   <section class="hero-section">
