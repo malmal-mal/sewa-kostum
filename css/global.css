@@ -89,7 +89,7 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 36px;
   background: transparent;
   padding: 0;
   border-radius: 0;
